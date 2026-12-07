@@ -37,19 +37,6 @@
 }
 .david-bust img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
-/* faixa colorida "cortando" a cabeça, só onde existe o busto */
-.david-band {
-  position: absolute; inset: 0;
-  -webkit-mask: url("../assets/david.webp") center / contain no-repeat;
-  mask: url("../assets/david.webp") center / contain no-repeat;
-  background: linear-gradient(162deg,
-    transparent 0 24%,
-    #1f5af5 24% 27.5%, #8b3fd1 27.5% 31%, #f2545e 31% 34.5%, #ffc83d 34.5% 37%,
-    transparent 37% 100%);
-  background-size: 100% 100%;
-  clip-path: inset(0 100% 0 0);
-  animation: david-band 1.1s .7s cubic-bezier(.7, 0, .2, 1) forwards;
-}
 
 .david-bubble {
   position: absolute; right: 62%; left: auto; top: -2%; z-index: 3;
@@ -65,7 +52,6 @@
 @keyframes david-rise { from { opacity: 0; transform: perspective(900px) translate3d(0, 40px, 0); } to { opacity: 1; } }
 @keyframes david-burst-in { from { opacity: 0; transform: scale(.4) rotate(-40deg); } to { opacity: 1; transform: none; } }
 @keyframes david-spin { to { rotate: 360deg; } }
-@keyframes david-band { to { clip-path: inset(0 0 0 0); } }
 @keyframes david-bubble { to { opacity: 1; transform: none; } }
 
 @media (max-width: 900px) {
@@ -81,8 +67,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .david-burst, .david-bust, .david-band, .david-bubble { animation: none; }
-  .david-band { clip-path: none; }
+  .david-burst, .david-bust, .david-bubble, .david-quote { animation: none; }
   .david-bubble { opacity: 1; transform: none; }
   .david-bust { transition: none; }
 }
+
+/* Frase de Michelangelo, no lugar da faixa */
+.david-quote {
+  margin: 22px 0 0; padding: 0 0 0 16px; border-left: 3px solid var(--id-blue, #1f5af5);
+  max-width: 520px; opacity: 0; transform: translateY(6px);
+  animation: david-quote .7s 1.1s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+.david-quote p { margin: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.4; color: #1b1a1f; }
+.david-quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 12px; color: #62676b; }
+@keyframes david-quote { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .david-quote { opacity: 1; transform: none; } }
