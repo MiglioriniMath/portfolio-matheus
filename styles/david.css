@@ -126,3 +126,7 @@
   .david-thought { max-width: 440px; transform: translate(calc(-50% + var(--tx) * -1.2), calc(var(--ty) * -1)) rotate(-2deg); }
   .david-thought::after { left: 50%; }
 }
+
+/* fora da tela: animações pausadas (economia de processamento) */
+.david.is-offscreen .david-burst,
+.david.is-offscreen .david-thought { animation-play-state: paused; }

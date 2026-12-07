@@ -62,6 +62,12 @@
 
   cycle();
 
+  // fora da tela: para a estrela, a flutuação e a troca de frases
+  new IntersectionObserver(([e]) => {
+    david.classList.toggle("is-offscreen", !e.isIntersecting);
+    e.isIntersecting ? cycle() : clearInterval(timer);
+  }).observe(david);
+
   if (!fine && !reduced) {
     setTimeout(() => { lookAt(0, window.innerHeight, 0.6); setTimeout(() => lookAt(window.innerWidth, 0, 0.4), 700); setTimeout(() => lookAt(window.innerWidth / 2, window.innerHeight / 3, 0), 1400); }, 1800);
   }

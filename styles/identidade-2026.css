@@ -16,23 +16,21 @@
   --id-ink: #1b1a1f;
 }
 
-/* Fundo: azul no canto inferior esquerdo, lavanda e rosa no meio, verde-menta à direita */
-html body:not(#_) {
+/* Fundo da identidade (azul, lavanda, rosa, menta + grão de papel).
+   Desenhado UMA vez numa camada fixa atrás de tudo: rolar a página não
+   redesenha o fundo e nada é misturado por cima do conteúdo (leve). */
+html:not(#_) { background: #faf6fb !important; }
+html body:not(#_) { background: transparent !important; background-attachment: scroll !important; }
+html:not(#_)::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.45 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(60vmax 50vmax at -8% 108%, rgba(13, 79, 250, .55), transparent 62%),
     radial-gradient(48vmax 40vmax at 0% 45%, rgba(191, 185, 250, .55), transparent 70%),
     radial-gradient(50vmax 40vmax at 104% 104%, rgba(220, 236, 223, .9), transparent 66%),
     radial-gradient(60vmax 40vmax at 60% -10%, rgba(255, 239, 250, .95), transparent 70%),
-    #faf6fb !important;
-  background-attachment: fixed !important;
-}
-
-/* Grão de papel, por cima de tudo, sem pegar cliques */
-html body:not(#_)::after {
-  content: "";
-  position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
-  opacity: .22; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.45 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    #faf6fb;
+  transform: translateZ(0);
 }
 
 /* Marca-texto vermelho dos slides */

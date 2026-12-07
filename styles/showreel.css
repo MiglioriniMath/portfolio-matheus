@@ -26,15 +26,20 @@
 }
 .reel-more:hover { background: #000; transform: translateY(-1px); }
 
-.reel-viewport {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+.reel-viewport { position: relative; overflow: hidden; }
+/* bordas esfumadas com duas faixas por cima (mais leve que máscara) */
+.reel-viewport::before,
+.reel-viewport::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 7%; z-index: 2; pointer-events: none;
 }
+.reel-viewport::before { left: 0; background: linear-gradient(90deg, #fbfafb, rgba(251, 250, 251, 0)); }
+.reel-viewport::after { right: 0; background: linear-gradient(270deg, #fbfafb, rgba(251, 250, 251, 0)); }
 .reel-track {
   display: flex; gap: 14px; width: max-content; padding: 10px 14px 14px;
   animation: reel-scroll 48s linear infinite;
+  will-change: transform;
 }
+.showreel.is-offscreen .reel-track { animation-play-state: paused; }
 .showreel:hover .reel-track,
 .showreel:focus-within .reel-track { animation-play-state: paused; }
 @keyframes reel-scroll { to { transform: translateX(-50%); } }
@@ -43,8 +48,8 @@
   position: relative; flex: none; display: block; width: 176px; aspect-ratio: 4 / 5;
   border-radius: 20px; overflow: hidden; background: #e7e6e2; text-decoration: none;
   box-shadow: 0 10px 26px rgba(38, 44, 52, .10);
-  transform: scale(.94); filter: saturate(.82);
-  transition: transform .7s cubic-bezier(.2, .8, .2, 1), filter .7s, box-shadow .7s;
+  transform: scale(.94); opacity: .9;
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .7s, box-shadow .7s;
 }
 .reel-tile img,
 .reel-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -61,7 +66,7 @@
 }
 .reel-tile.is-live,
 .reel-tile:hover,
-.reel-tile:focus-visible { transform: scale(1); filter: none; box-shadow: 0 20px 44px rgba(38, 44, 52, .2); }
+.reel-tile:focus-visible { transform: scale(1); opacity: 1; box-shadow: 0 20px 44px rgba(38, 44, 52, .2); }
 .reel-tile.is-live video.is-ready { opacity: 1; }
 .reel-tile.is-live::after,
 .reel-tile:hover::after { opacity: 1; }

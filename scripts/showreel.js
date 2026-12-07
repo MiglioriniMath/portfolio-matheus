@@ -59,9 +59,11 @@
   });
 
   if (reduced) return; // sem vídeos automáticos para quem pediu menos movimento
+  reel.classList.add("is-offscreen");
 
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    reel.classList.toggle("is-offscreen", !visible);
     visible ? start() : pause();
   }, { threshold: 0.25 }).observe(reel);
 
