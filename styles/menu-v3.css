@@ -68,7 +68,9 @@ html .topbar-v3 .tb-seg a::before, html .topbar-v3 .tb-seg a::after { display: n
     padding: 8px !important;
   }
   .topbar-v3 .tb-seg { grid-column: 1 / -1; grid-row: 2; }
-  .topbar-v3 .tb-seg a { flex: 1; text-align: center; padding: 8px 6px; font-size: 13px; }
+  .topbar-v3 .tb-seg { min-width: 0; }
+  html .topbar-v3 .tb-seg a { flex: 1 1 0; min-width: 0; text-align: center; padding: 8px 4px; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+  html .site-header.topbar-v3 { box-sizing: border-box; max-width: 100%; }
   .topbar-v3 .tb-cta { display: none; }
   .topbar-v3 .tb-name { font-size: 14px; }
 }
