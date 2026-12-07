@@ -95,3 +95,22 @@
   .david-burst, .david-bust, .david-thought, .dt-key, .dt-rest { animation: none; }
   .david-bust, .david-thought { transition: none; }
 }
+
+/* ---------- v2: frase "fora da caixa" ----------
+   Mais espaço acima do cartão, frase maior e levemente inclinada,
+   cruzando a borda de cima do cartão. */
+@media (min-width: 701px) {
+  .portfolio-intro.has-david:not(#_) { margin-top: 64px !important; }
+  .david-thought {
+    bottom: calc(100% + 14px);
+    max-width: min(540px, 46vw);
+    transform: translate(calc(-62% + var(--tx) * -1.6), calc(var(--ty) * -1.2)) rotate(-4deg);
+  }
+  .dt-key { font-size: clamp(54px, 5vw, 78px); line-height: .9; }
+  .dt-rest { font-size: clamp(18px, 1.55vw, 22px); margin-top: 2px; }
+  .david-thought::after { left: 62%; }
+}
+@media (max-width: 700px) {
+  .david-thought { transform: translate(calc(-50% + var(--tx) * -1.6), calc(var(--ty) * -1.2)) rotate(-3deg); }
+  .dt-key { font-size: 44px; }
+}
