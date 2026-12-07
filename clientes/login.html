@@ -6,60 +6,100 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="Entrada do Estúdio Criativo, área de clientes de Matheus Migliorini." />
   <title>Entrada do cliente — Estúdio Criativo</title>
-  <meta name="theme-color" content="#f8f8f5" />
+  <meta name="theme-color" content="#eeece8" />
   <meta name="color-scheme" content="light" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="../style-v12-5.css" />
-  <link rel="stylesheet" href="../styles/site-shell-v1.css" />
-  <link rel="stylesheet" href="../styles/estudio-historias-v1.css" />
-  <link rel="stylesheet" href="../styles/estudio-historias-pages-v1.css" />
-  <link rel="stylesheet" href="../styles/estudio-historias-overrides-v2.css" />
+  <link rel="preload" as="image" href="../assets/estudio-capa-hd.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" />
-  <link rel="stylesheet" href="../styles/identidade-2026.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Inter:wght@400;500;600;700&display=swap" />
+  <style>
+    :root { --ink: #16191c; --muted: #62676b; --soft: #8d9398; --blue: #1f5af5; --line: rgba(22, 25, 28, .1); --paper: #eeece8; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; color: var(--ink); background: #fbfafb;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    /* Tela dividida: imagem do banco à esquerda (na proporção dela, sem cortar), entrada à direita */
+    .login {
+      min-height: 100vh; min-height: 100svh;
+      display: grid; grid-template-columns: min(58vw, 75vh) 1fr;
+    }
+
+    .cover { position: relative; margin: 0; background: var(--paper); overflow: hidden; container-type: inline-size; }
+    .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+    .cover figcaption {
+      position: absolute; left: 0; right: 0; top: 19%; text-align: center;
+      font-family: "Pinyon Script", "Snell Roundhand", "Segoe Script", cursive;
+      font-size: 12.5cqw; line-height: 1; color: #1b1a1f; white-space: nowrap;
+      opacity: 0; transform: translateY(10px); animation: in 1s .3s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+
+    .panel {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+      padding: clamp(28px, 5vw, 64px) clamp(24px, 6vw, 88px);
+      background:
+        radial-gradient(60vmax 40vmax at 110% 110%, rgba(31, 90, 245, .10), transparent 60%),
+        radial-gradient(40vmax 30vmax at 100% -10%, rgba(255, 220, 240, .55), transparent 60%),
+        #fbfafb;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; font-size: 15px; }
+    .mark { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+
+    .form { width: min(100%, 400px); }
+    .kicker { margin: 0 0 14px; font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+    h1 { margin: 0; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; }
+    .lead { margin: 14px 0 28px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px;
+      border-radius: 999px; border: 0; background: var(--blue); color: #fff; text-decoration: none;
+      font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 12px 26px -12px rgba(31, 90, 245, .75); transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: #0d4ffa; transform: translateY(-1px); }
+    .note { margin: 16px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--soft); }
+    .help { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+    .help a { font-weight: 600; color: var(--ink); }
+    .back { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    @keyframes in { to { opacity: 1; transform: none; } }
+
+    /* Celular: imagem em cima, entrada embaixo */
+    @media (max-width: 760px) {
+      .login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .cover { aspect-ratio: 3 / 4; max-height: 64vh; }
+      .panel { gap: 24px; }
+      .brand { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cover figcaption { animation: none; opacity: 1; transform: none; } }
+  </style>
 </head>
-<body class="client-login-page">
-  <main class="client-login-shell" aria-labelledby="client-login-title">
-    <section class="client-login-hero">
-      <nav class="client-login-top" aria-label="Identificação do Estúdio">
-        <a class="client-login-brand" href="../index.html" aria-label="Voltar para a Home">
-          <span>ML</span>
-          <strong>Estúdio<br>Criativo</strong>
-        </a>
-      </nav>
+<body>
+  <main class="login">
+    <figure class="cover">
+      <img src="../assets/estudio-capa-hd.webp" alt="Matheus de costas, sentado num banco de praça com uma maleta ao lado" width="1152" height="1536" fetchpriority="high" decoding="async" />
+      <figcaption>Estúdio Criativo</figcaption>
+    </figure>
 
-      <figure class="studio-cover">
-        <img src="../assets/estudio-capa.webp" alt="Matheus de costas, sentado num banco de praça com uma maleta ao lado" width="960" height="1280" decoding="async" />
-        <figcaption class="studio-script">Estúdio Criativo</figcaption>
-      </figure>
+    <section class="panel" aria-labelledby="entrar">
+      <a class="brand" href="../index.html"><span class="mark">ML</span>Matheus Migliorini</a>
 
-      <div class="client-login-copy">
-        <p class="studio-kicker">Área de clientes</p>
-        <h1 id="client-login-title">Entre no Estúdio Criativo.</h1>
-        <p>Um espaço privado para acompanhar biblioteca de referências, direção criativa e, em breve, radar de marca e revista semanal.</p>
+      <div class="form">
+        <p class="kicker">Área de clientes</p>
+        <h1 id="entrar">Entre no Estúdio Criativo.</h1>
+        <p class="lead">Referências, direção criativa e o andamento do seu projeto, num só lugar.</p>
+        <a class="btn" href="index.html">Entrar no Estúdio <span aria-hidden="true">→</span></a>
+        <p class="note">Acesso em fase de teste. Em breve a entrada será feita com o e-mail autorizado de cada cliente.</p>
+        <p class="help">Ainda não é cliente? <a href="https://wa.me/5515991878897?text=Oi%20Matheus!%20Quero%20saber%20mais%20sobre%20o%20Est%C3%BAdio%20Criativo." target="_blank" rel="noreferrer">Fale comigo no WhatsApp</a></p>
       </div>
 
-      <div class="client-login-preview" aria-label="Ferramentas disponíveis no Estúdio">
-        <span><b>01</b> Biblioteca de referências</span>
-        <span><b>02</b> Radar de marca</span>
-        <span><b>03</b> Revista semanal</span>
-      </div>
-    </section>
-
-    <section class="client-login-card" aria-label="Entrada do cliente">
-      <div>
-        <p class="studio-kicker">Acesso beta</p>
-        <h2>Entrada do cliente</h2>
-        <p class="client-login-note">Esta entrada ainda está em fase de teste e não restringe o acesso. A validação por e-mail autorizado será ativada com o Cloudflare Access.</p>
-      </div>
-
-      <div class="client-login-actions">
-        <a class="studio-button primary" href="index.html">Entrar no Estúdio</a>
-      </div>
-
-      <a class="client-login-back" href="../index.html">← Voltar para a Home</a>
+      <a class="back" href="../index.html">← Voltar ao site</a>
     </section>
   </main>
 </body>
