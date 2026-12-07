@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="style-v12-5.css" />
   <link rel="stylesheet" href="portfolio-v13-3.css" />
   <link rel="stylesheet" href="portfolio-v13-4.css" />
+  <link rel="stylesheet" href="styles/padrao-v2.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -47,13 +48,15 @@
     <section class="page-intro portfolio-intro">
       <p class="page-kicker">01 / Portfólio Criativo</p>
       <h1>Portfólio criativo em movimento.</h1>
-      <p class="page-lead">Uma seleção de vídeos, campanhas e experimentos visuais. Conteúdo pensado como narrativa: um recorte do que venho criando entre marketing, RH, storytelling e IA.</p>
+      <p class="page-lead">Anúncios, campanhas, motion, coberturas e projetos autorais para marcas de Sorocaba e região: concessionária, imobiliário, RH, igreja e produtos digitais. Clique em qualquer peça para assistir e ver os detalhes.</p>
     </section>
 
     <div class="rule" aria-hidden="true"></div>
 
     <section class="portfolio-section portfolio-showcase" aria-label="Seleção de vídeos">
       <input class="portfolio-filter-input" type="radio" name="portfolio-filter" id="filter-all" checked />
+      <input class="portfolio-filter-input" type="radio" name="portfolio-filter" id="filter-anuncios" />
+      <input class="portfolio-filter-input" type="radio" name="portfolio-filter" id="filter-motion" />
       <input class="portfolio-filter-input" type="radio" name="portfolio-filter" id="filter-marketing" />
       <input class="portfolio-filter-input" type="radio" name="portfolio-filter" id="filter-storytelling" />
       <input class="portfolio-filter-input" type="radio" name="portfolio-filter" id="filter-fotografia" />
@@ -62,6 +65,8 @@
 
       <div class="portfolio-filterbar" aria-label="Filtros de portfólio">
         <label for="filter-all">Todos</label>
+        <label for="filter-anuncios">Anúncios</label>
+        <label for="filter-motion">Motion</label>
         <label for="filter-marketing">Marketing</label>
         <label for="filter-storytelling">Storytelling</label>
         <label for="filter-fotografia">Fotografia</label>
@@ -71,6 +76,46 @@
 
       <button id="portfolio-featured-card" class="portfolio-card portfolio-featured" type="button"></button>
       <div id="portfolio-grid" class="portfolio-grid"></div>
+    </section>
+
+    <section class="work-sites" aria-labelledby="work-sites-title">
+      <div class="work-sites-head">
+        <p class="page-kicker">02 / Sites e plataformas</p>
+        <h2 id="work-sites-title">Além do vídeo: sites e sistemas sob medida.</h2>
+        <p>Páginas e plataformas feitas para resolver um problema real do cliente, com a mesma preocupação de narrativa e acabamento dos vídeos.</p>
+      </div>
+      <div class="work-sites-grid">
+        <article class="work-site-card">
+          <span class="work-site-tag">Site institucional</span>
+          <h3>Colégio Gênesis</h3>
+          <p>Site da escola com as unidades, a proposta pedagógica e fotos reais, publicado com hospedagem gratuita para a escola não ter mensalidade de servidor.</p>
+          <span class="work-site-meta">Educação · Sorocaba</span>
+        </article>
+        <article class="work-site-card">
+          <span class="work-site-tag">Acervo digital</span>
+          <h3>Acervo PASCOM</h3>
+          <p>Arquivo de fotos do Santuário São Judas Tadeu organizado por evento, pensado primeiro para o celular, para a equipe e os fiéis encontrarem cada foto em segundos.</p>
+          <span class="work-site-meta">Comunicação · Santuário São Judas Tadeu</span>
+        </article>
+        <article class="work-site-card">
+          <span class="work-site-tag">Plataforma com IA</span>
+          <h3>El Mago Coach</h3>
+          <p>Plataforma paga que analisa partidas de Clash Royale enviadas em vídeo e devolve dicas de jogo, com área do jogador, créditos e painel administrativo.</p>
+          <a class="work-site-link" href="https://elmago.com.br/coach" target="_blank" rel="noreferrer">Ver projeto ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-cta" aria-label="Contato">
+      <div>
+        <p class="page-kicker">Vamos conversar?</p>
+        <h2>Quer um vídeo, uma campanha ou um site assim para a sua marca?</h2>
+        <p>Me conta o que você faz e o que precisa comunicar. Eu respondo com uma ideia de formato e um orçamento.</p>
+      </div>
+      <div class="work-cta-actions">
+        <a class="work-cta-primary" href="https://wa.me/5515991878897?text=Oi%20Matheus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noreferrer">Chamar no WhatsApp ↗</a>
+        <a class="work-cta-secondary" href="negocios-locais/">Parceria para negócios locais</a>
+      </div>
     </section>
 
     <dialog class="portfolio-modal" id="portfolio-modal" aria-label="Reprodutor de vídeo">
@@ -110,7 +155,18 @@
 
   <script>
     (() => {
+      // Ordem de exibição: o 1º item é o destaque; os demais seguem esta ordem no grid.
+      // ratio: proporção do vídeo no player (padrão 9/16).
       const items = [
+        {n:'15', title:'PASCOM: um ano de fé em números', poster:'assets/portfolio/poster-15.webp', video:'assets/portfolio/video-15.mp4', cat:'storytelling marketing motion', small:'Storytelling · Relatório', client:'PASCOM · Santuário São Judas Tadeu', tools:'Roteiro · Motion · Trilha original', type:'Vídeo de patrocínio · 9:16', badge:'Case', feat:{eyebrow:'Case em destaque', text:'O relatório digital de 2026 da PASCOM virou uma história de 55 segundos para apresentar a comunicação do Santuário a patrocinadores: dados reais, narrativa e trilha composta para o vídeo.', tags:['Storytelling','Motion','Dados']}, desc:'Vídeo para captar patrocinadores a partir do relatório digital do ano. Os números deixam de ser planilha e viram narrativa: a fé que “não cabe nas paredes” chegando a mais de um milhão de pessoas.', views:'Em análise', note:'Números apresentados no vídeo: 1.020.752 no Instagram, 497.757 visualizações no YouTube em 9+ países, 101.713 horas assistidas e 17.507 acessos ao site. A peça foi feita para ser enviada a empresas parceiras.'},
+        {n:'16', title:'Anúncio de seminovos', poster:'assets/portfolio/poster-16.webp', video:'assets/portfolio/video-16.mp4', cat:'anuncios marketing', small:'Anúncio · Automotivo', client:'VIA Motors Seminovos', tools:'Captação · Edição no ritmo · Legendas', type:'Anúncio vertical · 9:16', badge:'Anúncio', desc:'Anúncio de carro com apresentador, cortes no ritmo da música, legendas discretas e o nome do modelo surgindo junto do carro.', views:'Em análise', note:'Peça pensada para tráfego pago: mostra o carro em ordem de volta completa (frente, lateral, traseira, interior) e mantém o apresentador sempre livre de textos.'},
+        {n:'23', title:'O seu presente de Natal', poster:'assets/portfolio/poster-23.webp', video:'assets/portfolio/video-23.mp4', cat:'anuncios marketing motion', small:'Anúncio · Campanha de Natal', client:'VIA Motors Seminovos', tools:'Captação · Letreiros animados · Edição', type:'Campanha sazonal · 9:16', badge:'Natal', desc:'Campanha de Natal para loja de seminovos: carros com laço, letreiros animados e legenda palavra por palavra na identidade da marca.', views:'Em análise', note:'Formato sazonal que pode ser repetido em outras datas do varejo (Black Friday, Dia dos Pais, aniversário da loja).'},
+        {n:'10', title:'Imóvel decorado com Monique Camargo', poster:'assets/portfolio/poster-10.webp', video:'assets/portfolio/video-10.mp4', cat:'anuncios marketing fotografia storytelling', small:'Imobiliário · Marketing', client:'Monique Camargo', tools:'CapCut · Captação · Edição', type:'Tour imobiliário · 9:16', badge:'Imóvel', desc:'Vídeo vertical para apresentar um imóvel decorado com ritmo comercial, valorizando ambiente, detalhes e presença da corretora.', views:'Em análise', note:'Peça adicionada como novo recorte de captação imobiliária, com foco em desejo visual, apresentação de espaço e construção de autoridade para a corretora. Também ganhou uma versão de anúncio com o título “Lançamento” e o preço de entrada para filtrar contatos no tráfego pago.'},
+        {n:'17', title:'Reel de apartamento só com fotos', poster:'assets/portfolio/poster-17.webp', video:'assets/portfolio/video-17.mp4', cat:'anuncios motion fotografia', small:'Imobiliário · Motion', client:'Corretor parceiro', tools:'Motion · Trilha original · Edição', type:'Reel imobiliário · 9:16', badge:'Imóvel', desc:'Um reel cinematográfico feito a partir de 20 fotos de celular: movimentos de câmera, cortes no compasso de uma trilha composta para o vídeo e textos que só descrevem o que a imagem mostra.', views:'Em análise', note:'Mostra que dá para vender um imóvel em vídeo mesmo sem gravação: só com as fotos que o corretor já tem.'},
+        {n:'18', title:'Cantata de Natal · 10 anos', poster:'assets/portfolio/poster-18.webp', video:'assets/portfolio/video-18.mp4', cat:'motion marketing', small:'Motion · Evento', client:'Santuário São Judas Tadeu', tools:'Motion design · Animação de cartaz', type:'Cartaz animado · 4:5', badge:'Motion', ratio:'4 / 5', still:'assets/portfolio/poster-18-wide.webp', desc:'O cartaz do evento ganhou vida em camadas: coral, presépio, luzes e título revelados aos poucos, no tempo da música.', views:'Em análise', note:'Partindo de uma arte já pronta (sem camadas), o cartaz foi separado em partes e animado para divulgar o evento no feed.'},
+        {n:'19', title:'LNF Game 2027 · apresentação', poster:'assets/portfolio/poster-19.webp', video:'assets/portfolio/video-19.mp4', cat:'motion marketing', small:'Motion · Produto digital', client:'LNF Game 2027', tools:'Motion · Gravação de tela · Trilha', type:'Vídeo de lançamento · 9:16', badge:'Produto', desc:'Vídeo de apresentação de um jogo de gestão de futsal, no estilo dos lançamentos da Apple: telas reais do produto, ritmo rápido e frases curtas.', views:'Em análise', note:'Formato útil para apresentar aplicativos, sistemas e produtos digitais a investidores, parceiros e público.'},
+        {n:'22', title:'Seminovos com legenda dinâmica', poster:'assets/portfolio/poster-22.webp', video:'assets/portfolio/video-22.mp4', cat:'anuncios marketing', small:'Conteúdo · Automotivo', client:'VIA Motors Seminovos', tools:'Legenda palavra por palavra · Edição', type:'Conteúdo social · 9:16', badge:'Legenda', desc:'Vídeo institucional da loja com legenda palavra por palavra nas cores da marca, para prender a atenção de quem assiste sem som.', views:'Em análise', note:'A maioria das pessoas assiste vídeos sem som no feed; a legenda forte é o que segura a atenção nos primeiros segundos.'},
+        {n:'09', title:'Summit BTG 2026', poster:'assets/portfolio/poster-09.webp', video:'assets/portfolio/video-09.mp4', cat:'marketing fotografia', small:'Evento · Marketing', client:'Evento / registro', tools:'CapCut · Edição · Cobertura', type:'Cobertura de evento · 9:16', badge:'Evento', desc:'Registro em vídeo com ritmo de evento, pensado para transmitir presença, ambiente e bastidores de forma rápida.', views:'Em análise', note:'Resultados serão preenchidos depois da publicação/consolidação da peça. Por enquanto, entra como registro de cobertura e presença em evento.'},
         {n:'01', title:'Um breve suspiro no tempo.', poster:'assets/portfolio/poster-01.webp.jpg', video:'assets/portfolio/video-01.mp4', cat:'storytelling fotografia', small:'Storytelling · Autoral', client:'Projeto autoral', tools:'CapCut · Fotografia · Storytelling', type:'Vídeo vertical · 9:16', badge:'9:16', desc:'Uma peça autoral construída em cima de atmosfera, texto e contemplação. Um exercício de ritmo, silêncio e narrativa visual.', views:'5.438', note:'Foi a peça com melhor leitura de impacto entre as capas enviadas: título forte, atmosfera clara e um resultado bom para conteúdo autoral. A consideração principal é que esse tipo de narrativa pode abrir muito bem uma linha mais pessoal do portfólio.'},
         {n:'02', title:'Ao meu futuro amor.', poster:'assets/portfolio/poster-02.webp.jpg', video:'assets/portfolio/video-02.mp4', cat:'storytelling fotografia', small:'Storytelling · Autoral', client:'Projeto autoral', tools:'CapCut · Fotografia · Storytelling', type:'Vídeo vertical · 9:16', badge:'9:16', desc:'Uma narrativa afetiva em formato vertical, com foco em emoção, imagem e texto como elemento principal.', views:'2.852', note:'A peça confirma que narrativas afetivas funcionam bem quando a imagem sustenta o sentimento do texto. É um conteúdo que comunica sensibilidade e amplia o lado autoral do portfólio.'},
         {n:'03', title:'Setembro Amarelo', poster:'assets/portfolio/poster-03.webp.jpg', video:'assets/portfolio/video-03.mp4', cat:'marketing rh', small:'Marketing · RH', client:'Qualitas Humanus', tools:'CapCut · IA · Edição', type:'Campanha institucional · 9:16', badge:'Campanha', desc:'Conteúdo de campanha com linguagem simples e sensível, conectando comunicação interna, RH e cuidado com pessoas.', views:'2.737', note:'Campanha institucional com tema delicado, em que o valor não está só no alcance, mas na clareza, no cuidado e na forma humana de tratar um assunto sensível.'},
@@ -119,8 +175,10 @@
         {n:'06', title:'Como conseguir entrar no mercado de RH?', poster:'assets/portfolio/poster-06.webp.jpg', video:'assets/portfolio/video-06.mp4', cat:'rh marketing', small:'RH · Educativo', client:'Qualitas Humanus', tools:'CapCut · Roteiro · Conteúdo', type:'Conteúdo educativo · 9:16', badge:'RH', desc:'Conteúdo educativo para aproximar candidatos do universo de RH com uma pergunta clara e linguagem acessível.', views:'2.650', note:'A força dessa peça está na pergunta direta e no valor educativo. É um formato que pode virar série, porque une RH, orientação profissional e linguagem simples.'},
         {n:'07', title:'A armadilha da renda maior', poster:'assets/portfolio/poster-07.webp.jpg', video:'assets/portfolio/video-07.mp4', cat:'ia storytelling', small:'IA · Storytelling', client:'Projeto autoral', tools:'IA · Roteiro · Edição', type:'Narrativa vertical · 9:16', badge:'IA', desc:'Um conteúdo com estética mais dramática, construído em cima de narrativa, tensão visual e tema de comportamento financeiro.', views:'665', note:'Apesar do alcance menor, a peça mostra uma direção estética mais forte e autoral. É um bom exemplo de experimento visual com IA, narrativa e tema de comportamento.'},
         {n:'08', title:'Terras raras no Brasil', poster:'assets/portfolio/poster-08.webp.jpg', video:'assets/portfolio/video-08.mp4', cat:'ia storytelling', small:'IA · Informativo', client:'Projeto autoral', tools:'IA · Pesquisa · Edição', type:'Conteúdo informativo · 9:16', badge:'IA', desc:'Peça informativa com estética editorial, unindo assunto complexo, ritmo de vídeo curto e imagem de impacto.', views:'631', note:'Um conteúdo mais nichado, mas que demonstra capacidade de transformar um tema complexo em uma peça visualmente forte e mais fácil de consumir.'},
-        {n:'09', title:'Summit BTG 2026', poster:'assets/portfolio/poster-09.webp', video:'assets/portfolio/video-09.mp4', cat:'marketing fotografia', small:'Evento · Marketing', client:'Evento / registro', tools:'CapCut · Edição · Cobertura', type:'Cobertura de evento · 9:16', badge:'Evento', desc:'Registro em vídeo com ritmo de evento, pensado para transmitir presença, ambiente e bastidores de forma rápida.', views:'Em análise', note:'Resultados serão preenchidos depois da publicação/consolidação da peça. Por enquanto, entra como registro de cobertura e presença em evento.'},
-        {n:'10', title:'Imóvel decorado com Monique Camargo', poster:'assets/portfolio/poster-10.webp', video:'assets/portfolio/video-10.mp4', cat:'marketing fotografia storytelling', small:'Imobiliário · Marketing', client:'Monique Camargo', tools:'CapCut · Captação · Edição', type:'Tour imobiliário · 9:16', badge:'Imóvel', desc:'Vídeo vertical para apresentar um imóvel decorado com ritmo comercial, valorizando ambiente, detalhes e presença da corretora.', views:'Em análise', note:'Peça adicionada como novo recorte de captação imobiliária, com foco em desejo visual, apresentação de espaço e construção de autoridade para a corretora.'}
+        {n:'11', title:'Irmandade de São José', poster:'assets/portfolio/poster-11.webp', video:'assets/portfolio/video-11.mp4', cat:'marketing storytelling', small:'Convite · Comunidade', client:'Santuário São Judas Tadeu', tools:'Captação · Legenda · Edição', type:'Convite em vídeo · 9:16', badge:'Convite', desc:'Um integrante da Irmandade apresenta o grupo e convida para os encontros de quarta-feira, com legenda palavra por palavra e cartaz final com dia e horário.', views:'Em análise', note:'Formato simples e eficiente para movimentos e pastorais: uma pessoa real falando em primeira pessoa gera mais proximidade que uma arte estática.'},
+        {n:'12', title:'Hora Santa Eucarística', poster:'assets/portfolio/poster-12.webp', video:'assets/portfolio/video-12.mp4', cat:'marketing storytelling', small:'Convite · Comunidade', client:'Santuário São Judas Tadeu', tools:'Captação · Legenda · Edição', type:'Convite em vídeo · 9:16', badge:'Convite', desc:'Convite para a Hora Santa das quintas-feiras, feito com uma integrante do Ministério da Adoração.', views:'Em análise', note:'Mesmo formato de convite em primeira pessoa, adaptado para outro ministério: mostra como um modelo pode ser replicado em vários grupos.'},
+        {n:'13', title:'Novena de São Judas · 2º dia', poster:'assets/portfolio/poster-13.webp', video:'assets/portfolio/video-13.mp4', cat:'fotografia storytelling', small:'Cobertura · Celebração', client:'Santuário São Judas Tadeu', tools:'Captação · Edição no ritmo', type:'Cobertura de evento · 9:16', badge:'Evento', desc:'Cobertura de um dia da novena: procissão, celebração e confraternização resumidos em pouco mais de um minuto.', views:'Em análise', note:'Cobertura feita para quem não pôde ir sentir que esteve lá, e para quem foi querer compartilhar.'},
+        {n:'14', title:'Celebração de ordenação', poster:'assets/portfolio/poster-14.webp', video:'assets/portfolio/video-14.mp4', cat:'fotografia storytelling', small:'Cobertura · Celebração', client:'Santuário São Judas Tadeu', tools:'Captação · Edição', type:'Cobertura de evento · 9:16', badge:'Evento', desc:'Registro de uma celebração presidida pelo bispo, com os momentos principais do rito e a emoção das famílias.', views:'Em análise', note:'Peça de memória: registra um momento único da comunidade com cuidado e discrição durante o rito.'}
       ];
       const safe = (value) => String(value ?? '').replace(/[&<>'\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','\"':'&quot;'}[c]));
       const setData = (button, item) => {
@@ -137,6 +195,8 @@
         button.dataset.resultsShares = 'A preencher';
         button.dataset.resultsFollowers = 'A preencher';
         button.dataset.resultsNote = item.note;
+        button.dataset.ratio = item.ratio || '';
+        button.dataset.still = item.still || '';
       };
       const media = (item, eager=false) => `<span class="portfolio-media"><img src="${safe(item.poster)}" alt="" width="360" height="640" loading="${eager ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${eager ? 'high' : 'low'}" /><span class="portfolio-play" aria-hidden="true">▶</span><span class="portfolio-watch" aria-hidden="true"><em>${safe(item.badge)}</em><strong>▶ Assistir</strong></span></span>`;
       const meta = (item) => `<span class="portfolio-meta"><span class="portfolio-index">${item.n}</span><strong>${safe(item.title)}</strong><small>${safe(item.small)}</small><span class="portfolio-facts"><span><b>Cliente</b>${safe(item.client)}</span><span><b>Ferramentas</b>${safe(item.tools.split(' · ').slice(0,2).join(' · '))}</span></span></span>`;
@@ -144,8 +204,9 @@
       const grid = document.getElementById('portfolio-grid');
       if (!featured || !grid) return;
       setData(featured, items[0]);
-      featured.innerHTML = `${media(items[0], true)}<span class="portfolio-featured-copy"><span class="portfolio-eyebrow">Vídeo em destaque</span><h2>${safe(items[0].title)}</h2><p>Uma peça de storytelling com clima mais cinematográfico, pensada para abrir o portfólio como uma pequena experiência visual.</p><span class="portfolio-tags" aria-hidden="true"><span>Storytelling</span><span>Fotografia</span><span>Autoral</span></span><span class="portfolio-featured-actions"><span class="portfolio-primary-action">Assistir agora</span><span class="portfolio-secondary-note">abre sem sair da página</span></span></span>`;
-      grid.innerHTML = items.slice(1).map((item) => `<button class="portfolio-card" type="button" data-category="${safe(item.cat)}" data-video="${safe(item.video)}" data-poster="${safe(item.poster)}" data-title="${safe(item.title)}" data-client="${safe(item.client)}" data-tools="${safe(item.tools)}" data-type="${safe(item.type)}" data-description="${safe(item.desc)}" data-results-views="${safe(item.views)}" data-results-likes="A preencher" data-results-shares="A preencher" data-results-followers="A preencher" data-results-note="${safe(item.note)}">${media(item)}${meta(item)}</button>`).join('');
+      const feat = items[0].feat || {eyebrow:'Vídeo em destaque', text:items[0].desc, tags:[]};
+      featured.innerHTML = `${media(items[0], true)}<span class="portfolio-featured-copy"><span class="portfolio-eyebrow">${safe(feat.eyebrow)}</span><h2>${safe(items[0].title)}</h2><p>${safe(feat.text)}</p><span class="portfolio-tags" aria-hidden="true">${feat.tags.map(t => `<span>${safe(t)}</span>`).join('')}</span><span class="portfolio-featured-actions"><span class="portfolio-primary-action">Assistir agora</span><span class="portfolio-secondary-note">abre sem sair da página</span></span></span>`;
+      grid.innerHTML = items.slice(1).map((item) => `<button class="portfolio-card" type="button" data-category="${safe(item.cat)}" data-video="${safe(item.video)}" data-poster="${safe(item.poster)}" data-title="${safe(item.title)}" data-client="${safe(item.client)}" data-tools="${safe(item.tools)}" data-type="${safe(item.type)}" data-description="${safe(item.desc)}" data-results-views="${safe(item.views)}" data-results-likes="A preencher" data-results-shares="A preencher" data-results-followers="A preencher" data-results-note="${safe(item.note)}" data-ratio="${safe(item.ratio || '')}" data-still="${safe(item.still || '')}">${media(item)}${meta(item)}</button>`).join('');
     })();
   </script>
   <script src="portfolio-v13-4.js" defer></script>

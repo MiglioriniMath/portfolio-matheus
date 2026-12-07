@@ -39,24 +39,8 @@
     const grid = document.getElementById("portfolio-grid");
     if (!grid) return;
 
-    const desiredOrder = [
-      "Imóvel decorado com Monique Camargo",
-      "Summit BTG 2026",
-      "Ao meu futuro amor.",
-      "Canal de vagas no WhatsApp",
-      "Terras raras no Brasil",
-      "Complete seu cadastro em nossa plataforma",
-      "Setembro Amarelo",
-      "A armadilha da renda maior",
-      "Como conseguir entrar no mercado de RH?"
-    ];
-
-    const cards = [...grid.querySelectorAll(".portfolio-card")];
-    const byTitle = new Map(cards.map((card) => [card.dataset.title, card]));
-    const orderedCards = [
-      ...desiredOrder.map((title) => byTitle.get(title)).filter(Boolean),
-      ...cards.filter((card) => !desiredOrder.includes(card.dataset.title || ""))
-    ];
+    // A ordem vem da lista em work.html; aqui só renumera os cards.
+    const orderedCards = [...grid.querySelectorAll(".portfolio-card")];
 
     orderedCards.forEach((card, index) => {
       const number = String(index + 2).padStart(2, "0");
@@ -104,7 +88,8 @@
 
   function openVideo(card) {
     player.pause();
-    player.poster = card.dataset.poster || "";
+    player.poster = card.dataset.still || card.dataset.poster || "";
+    player.style.aspectRatio = card.dataset.ratio || "";
     player.preload = "auto";
     player.src = card.dataset.video || "";
 
