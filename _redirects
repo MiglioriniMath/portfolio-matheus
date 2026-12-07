@@ -1,3 +1,8 @@
+/notes /work.html 302
+/notes.html /work.html 302
+/about / 302
+/about.html / 302
+/posts/* / 302
 /cv.html / 302
 /clientes/radar-de-marca /radar/ 301
 /clientes/radar-de-marca.html /radar/ 301

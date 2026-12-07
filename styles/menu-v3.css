@@ -92,3 +92,7 @@ html .topbar-v3 .tb-seg a::before, html .topbar-v3 .tb-seg a::after { display: n
   .home-page .mac-footer .mac-socials { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
   .home-page .mac-footer .mac-socials a { justify-content: center; min-height: 42px; }
 }
+
+/* Páginas avulsas (Radar, Negócios locais): menu fixo no topo */
+html .site-header.topbar-v3.is-standalone { position: sticky; top: 14px; z-index: 50; margin-top: 14px; }
+@media (max-width: 700px) { html .site-header.topbar-v3.is-standalone { top: 8px; margin-top: 8px; } }

@@ -13,37 +13,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://matheusmigliorini.com.br/notes.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://matheusmigliorini.com.br/about.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <loc>https://matheusmigliorini.com.br/radar/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://matheusmigliorini.com.br/posts/por-que-ideias-ficam.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://matheusmigliorini.com.br/posts/carisma-performance-honestidade.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://matheusmigliorini.com.br/posts/o-que-aprendi-criando-meu-portfolio.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://matheusmigliorini.com.br/radar/</loc>
+    <loc>https://matheusmigliorini.com.br/negocios-locais/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

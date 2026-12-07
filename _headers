@@ -20,12 +20,6 @@
 /style-v12-5.css
   Cache-Control: no-cache
 
-/blog-v1.css
-  Cache-Control: no-cache
-
-/about-v2.css
-  Cache-Control: no-cache
-
 /styles/*
   Cache-Control: no-store, must-revalidate
   X-Content-Type-Options: nosniff
