@@ -39,24 +39,7 @@
     const current = (section) => isActive(section) ? ' aria-current="page"' : "";
     const homeClass = isHomePage() ? " mac-header" : "";
 
-    return `
-      <header class="site-header${homeClass}" data-shell-header>
-        <a class="brand brand-mark" href="${prefix}index.html" aria-label="Ir para a Home">ML</a>
-        <nav class="nav" aria-label="Navegação principal">
-          <a href="${prefix}work.html"${current("work")}>Portfólio Criativo</a>
-          <a href="${prefix}notes.html"${current("notes")}>Anotações</a>
-          <a href="${prefix}about.html"${current("about")}>Sobre Mim</a>
-        </nav>
-        <a class="talk-button" href="https://wa.me/5515991878897" target="_blank" rel="noreferrer"><span>Fale comigo</span><span class="talk-arrow" aria-hidden="true">→</span></a>
-        <a class="mobile-instagram-button" href="https://www.instagram.com/migliorinimath/" target="_blank" rel="noreferrer" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4.5" y="4.5" width="15" height="15" rx="4.5"></rect>
-            <circle cx="12" cy="12" r="3.4"></circle>
-            <circle cx="17.2" cy="6.8" r=".8"></circle>
-          </svg>
-        </a>
-      </header>
-    `;
+    return `<header class="site-header topbar-v3${homeClass}" data-shell-header><a class="tb-brand" href="${prefix}index.html" aria-label="Matheus Migliorini, página inicial"><span class="tb-mark">ML</span><span class="tb-name">Matheus Migliorini</span></a><nav class="tb-seg" aria-label="Navegação principal"><a href="${prefix}work.html"${current("work")}>Portfólio</a><a href="${prefix}notes.html"${current("notes")}>Anotações</a><a href="${prefix}about.html"${current("about")}>Sobre</a></nav><div class="tb-actions"><a class="tb-icon" href="https://www.instagram.com/migliorinimath/" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="tb-cta" href="https://wa.me/5515991878897" target="_blank" rel="noreferrer">Fale comigo</a></div></header>`;
   }
 
   function cleanupOldClientButton(root = document) {

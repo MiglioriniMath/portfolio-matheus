@@ -23,7 +23,7 @@
   }
 
   .home-page .home-shell {
-    grid-template-rows: var(--p2-header) 276px 238px 60px 16px !important;
+    grid-template-rows: var(--p2-header) 300px 60px 16px !important;
     gap: var(--p2-gap) 16px !important;
   }
 
