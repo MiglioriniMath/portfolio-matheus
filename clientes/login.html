@@ -68,6 +68,16 @@
     .back:hover { color: var(--ink); }
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
+    .maint {
+      display: flex; flex-direction: column; gap: 4px; margin-top: 14px; padding: 14px 16px;
+      border-radius: 16px; background: #fff4e8; border: 1px solid #f6d3ad; color: #7a4a14; font-size: 14px; line-height: 1.45;
+      animation: in .4s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    .maint strong { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #5c360b; }
+    .maint strong::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e8793a; box-shadow: 0 0 0 3px rgba(232, 121, 58, .2); }
+    .maint[hidden] { display: none; }
+    .btn.is-shake { animation: shake .4s; }
+    @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
     @keyframes in { to { opacity: 1; transform: none; } }
 
     /* Celular: imagem em cima, entrada embaixo */
@@ -94,7 +104,11 @@
         <p class="kicker">Área de clientes</p>
         <h1 id="entrar">Entre no Estúdio Criativo.</h1>
         <p class="lead">Referências, direção criativa e o andamento do seu projeto, num só lugar.</p>
-        <a class="btn" href="index.html">Entrar no Estúdio <span aria-hidden="true">→</span></a>
+        <button class="btn" type="button" data-enter>Entrar no Estúdio <span aria-hidden="true">→</span></button>
+        <div class="maint" role="status" aria-live="polite" hidden>
+          <strong>Em manutenção</strong>
+          <span>O Estúdio Criativo está sendo preparado e volta em breve.</span>
+        </div>
         <p class="note">Acesso em fase de teste. Em breve a entrada será feita com o e-mail autorizado de cada cliente.</p>
         <p class="help">Ainda não é cliente? <a href="https://wa.me/5515991878897?text=Oi%20Matheus!%20Quero%20saber%20mais%20sobre%20o%20Est%C3%BAdio%20Criativo." target="_blank" rel="noreferrer">Fale comigo no WhatsApp</a></p>
       </div>
@@ -102,5 +116,15 @@
       <a class="back" href="../index.html">← Voltar ao site</a>
     </section>
   </main>
+  <script>
+    (() => {
+      const btn = document.querySelector("[data-enter]");
+      const msg = document.querySelector(".maint");
+      btn.addEventListener("click", () => {
+        msg.hidden = false;
+        btn.classList.remove("is-shake"); void btn.offsetWidth; btn.classList.add("is-shake");
+      });
+    })();
+  </script>
 </body>
 </html>
