@@ -207,7 +207,7 @@
           </form>
         </div>
 
-        <div class="restart"><button class="link-btn" type="button" data-restart>↺ Refazer o diagnóstico</button></div>
+        <div class="restart"><button class="link-btn" type="button" data-export>Baixar resultado do Radar (JSON) ↓</button> · <button class="link-btn" type="button" data-restart>↺ Refazer o diagnóstico</button></div>
       </section>
     </main>
 
@@ -373,6 +373,12 @@
 
     document.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", start));
     $("[data-restart]").addEventListener("click", start);
+    $("[data-export]").addEventListener("click", () => {
+      if (!summary) return;
+      const data={type:"radar-marca-v1",scores:Object.fromEntries(summary.areas.map(a=>[a.id,a.score])),priorities:summary.tips.map(([title,description])=>({title,description}))};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+      const link=document.createElement("a");link.href=url;link.download="radar-da-marca.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    });
     $("[data-back]").addEventListener("click", () => { if (current > 0){ current--; renderQuestion(); } });
     $("[data-cancel]").addEventListener("click", () => show(intro));
 
