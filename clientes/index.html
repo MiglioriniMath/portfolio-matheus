@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" />
   <link rel="stylesheet" href="../styles/identidade-2026.css" />
-</head>
+<link rel="stylesheet" href="../styles/studio-account.css" /></head>
 <body class="client-area-page" data-studio-page="inicio">
   <a class="skip-link" href="#studio-main">Pular para o conteúdo</a>
 
@@ -31,7 +31,7 @@
 
     <nav class="studio-nav">
       <a href="index.html" aria-current="page">Início</a>
-      <a href="../radar/">Radar de marca</a>
+      <a href="radar-de-marca.html">Radar de marca</a>
       <a href="biblioteca-de-referencias.html">Biblioteca de referências</a>
       <span aria-disabled="true">Revista semanal</span>
       <i aria-hidden="true"></i>
@@ -41,37 +41,13 @@
   </aside>
 
   <main id="studio-main" class="studio-main">
-    <header class="studio-topline studio-home-hero">
-      <p class="studio-kicker">Área de clientes / beta</p>
-      <h1>Estúdio Criativo</h1>
-      <figure class="studio-cover">
-          <img src="../assets/estudio-capa.webp" alt="Matheus de costas, sentado num banco de praça com uma maleta ao lado" width="960" height="1280" decoding="async" />
-          <figcaption class="studio-script">Estúdio Criativo</figcaption>
-        </figure>
-      <p>Um espaço privado para organizar repertório, referências e caminhos criativos para transformar inspiração em conteúdo aplicável.</p>
-    </header>
-
-    <section class="studio-panel studio-status-panel" aria-label="Ferramentas do Estúdio">
-      <a class="studio-status-link" href="biblioteca-de-referencias.html"><b>Disponível</b> Biblioteca de referências</a>
-      <a href="../radar/"><b>Disponível</b> Radar de marca</a>
-      <span><b>Em breve</b> Revista semanal</span>
-    </section>
-
-    <section class="studio-panel studio-home-note" aria-labelledby="studio-note-title">
-      <p class="studio-kicker">Direção do produto</p>
-      <h2 id="studio-note-title">O cliente entra para aprender a transformar referência em conteúdo.</h2>
-      <p>A biblioteca será o primeiro produto real do Estúdio: um acervo vivo de ideias, formatos, ganchos e análises para orientar a criação sem virar uma pasta solta de links.</p>
-      <div class="studio-inline-actions">
-        <a class="studio-button primary" href="biblioteca-de-referencias.html">Abrir biblioteca</a>
-      </div>
-    </section>
-
+<section id="studio-personal" class="studio-personal" hidden><header class="account-head"><p class="studio-kicker" id="welcome-brand"></p><h1 id="welcome-name">Seu Estúdio.</h1><p>Seu repertório, diagnóstico e direção criativa em um só lugar.</p></header><div class="account-cards"><a class="account-card" href="radar-de-marca.html"><small id="radar-status">Radar de marca</small><h2>Seu Radar de Marca</h2><p id="radar-description"></p><strong>Ver diagnóstico entregue ↗</strong></a><a class="account-card" href="biblioteca-de-referencias.html"><small>Curadoria de conteúdo</small><h2>Sua biblioteca</h2><p id="library-description"></p><strong>Explorar referências ↗</strong></a></div></section><section id="studio-guest" class="studio-guest" hidden><header class="account-head"><p class="studio-kicker">Estúdio Criativo</p><h1>Seu próximo conteúdo começa aqui.</h1><p>Acesse sua conta para consultar o diagnóstico da sua marca e as referências recomendadas para você.</p><a class="studio-button primary" href="login.html">Entrar no Estúdio</a></header><div class="account-cards"><a class="account-card" href="biblioteca-de-referencias.html"><small>Biblioteca</small><h2>Explore o repertório</h2><p>Veja as referências abertas do Estúdio.</p><strong>Abrir biblioteca ↗</strong></a></div></section>
     <footer class="studio-footer">
       <span>© <span data-studio-year>2026</span> Matheus Migliorini</span>
       <a href="../index.html">Voltar ao site público</a>
     </footer>
   </main>
 
-  <script src="../scripts/estudio-historias-v1.js" defer></script>
+  <script src="../scripts/studio-account.js" defer></script><script src="../scripts/estudio-historias-v1.js" defer></script>
 </body>
 </html>

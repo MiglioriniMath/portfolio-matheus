@@ -61,6 +61,7 @@
       box-shadow: 0 12px 26px -12px rgba(31, 90, 245, .75); transition: background .2s, transform .2s;
     }
     .btn:hover { background: #0d4ffa; transform: translateY(-1px); }
+    .login-fields {display:grid;gap:14px;margin:20px 0;} .login-fields label{display:grid;gap:6px;font-size:13px;font-weight:600}.login-fields input{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;background:#fff;color:var(--ink)}
     .note { margin: 16px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--soft); }
     .help { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
     .help a { font-weight: 600; color: var(--ink); }
@@ -104,27 +105,12 @@
         <p class="kicker">Área de clientes</p>
         <h1 id="entrar">Entre no Estúdio Criativo.</h1>
         <p class="lead">Referências, direção criativa e o andamento do seu projeto, num só lugar.</p>
-        <button class="btn" type="button" data-enter>Entrar no Estúdio <span aria-hidden="true">→</span></button>
-        <div class="maint" role="status" aria-live="polite" hidden>
-          <strong>Em manutenção</strong>
-          <span>O Estúdio Criativo está sendo preparado e volta em breve.</span>
-        </div>
-        <p class="note">Acesso em fase de teste. Em breve a entrada será feita com o e-mail autorizado de cada cliente.</p>
+        <form id="account-login"><div class="login-fields"><label>E-mail<input type="email" name="email" autocomplete="email" required placeholder="seu@email.com"></label><label>Código de acesso<input type="password" name="code" autocomplete="current-password" required placeholder="Código individual recebido"></label></div><button class="btn" type="submit">Entrar no Estúdio <span aria-hidden="true">→</span></button></form><div class="maint" role="status" aria-live="polite" hidden></div><p class="note">Use o e-mail e o código individual fornecidos por Matheus.</p>
         <p class="help">Ainda não é cliente? <a href="https://wa.me/5515991878897?text=Oi%20Matheus!%20Quero%20saber%20mais%20sobre%20o%20Est%C3%BAdio%20Criativo." target="_blank" rel="noreferrer">Fale comigo no WhatsApp</a></p>
       </div>
 
       <a class="back" href="../index.html">← Voltar ao site</a>
     </section>
   </main>
-  <script>
-    (() => {
-      const btn = document.querySelector("[data-enter]");
-      const msg = document.querySelector(".maint");
-      btn.addEventListener("click", () => {
-        msg.hidden = false;
-        btn.classList.remove("is-shake"); void btn.offsetWidth; btn.classList.add("is-shake");
-      });
-    })();
-  </script>
-</body>
+  <script src="../scripts/studio-login.js" defer></script></body>
 </html>

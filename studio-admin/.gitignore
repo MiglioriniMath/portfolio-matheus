@@ -1,3 +1,5 @@
 acervo-local.json
 *.tmp
 perfis-locais.json
+
+.admin-key
