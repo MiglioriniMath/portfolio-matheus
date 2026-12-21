@@ -10,7 +10,7 @@
   <meta name="color-scheme" content="light" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-  <link rel="preload" as="image" href="../assets/estudio-capa-hd.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/estudio-capa-distante.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Inter:wght@400;500;600;700&display=swap" />
@@ -33,14 +33,14 @@
     .cover { position: relative; margin: 0; background: var(--paper); overflow: hidden; container-type: inline-size; }
     .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
     .cover figcaption {
-      position: absolute; left: 0; right: 0; top: 19%; text-align: center;
+      position: absolute; left: 0; right: 0; top: 38%; text-align: center;
       font-family: "Pinyon Script", "Snell Roundhand", "Segoe Script", cursive;
-      font-size: 12.5cqw; line-height: 1; color: #1b1a1f; white-space: nowrap;
+      font-size: 15cqw; line-height: 1; color: #1b1a1f; white-space: nowrap;
       opacity: 0; transform: translateY(10px); animation: in 1s .3s cubic-bezier(.2, .8, .2, 1) forwards;
     }
 
     .panel {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+      display: flex; flex-direction: column; justify-content: center; gap: 32px; position: relative;
       padding: clamp(28px, 5vw, 64px) clamp(24px, 6vw, 88px);
       background:
         radial-gradient(60vmax 40vmax at 110% 110%, rgba(31, 90, 245, .10), transparent 60%),
@@ -50,7 +50,9 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; font-size: 15px; }
     .mark { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
 
-    .form { width: min(100%, 400px); }
+    .form { width: min(100%, 400px); margin: auto; }
+    .form h1 { margin-bottom: 28px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .kicker { margin: 0 0 14px; font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
     h1 { margin: 0; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; }
     .lead { margin: 14px 0 28px; color: var(--muted); font-size: 15px; line-height: 1.55; }
@@ -94,18 +96,18 @@
 <body>
   <main class="login">
     <figure class="cover">
-      <img src="../assets/estudio-capa-hd.webp" alt="Matheus de costas, sentado num banco de praça com uma maleta ao lado" width="1152" height="1536" fetchpriority="high" decoding="async" />
+      <img src="../assets/estudio-capa-distante.webp" alt="Matheus de costas, sentado num banco de praça com uma maleta ao lado" width="1152" height="1536" fetchpriority="high" decoding="async" />
       <figcaption>Estúdio Criativo</figcaption>
     </figure>
 
     <section class="panel" aria-labelledby="entrar">
-      <a class="brand" href="../index.html"><span class="mark">ML</span>Matheus Migliorini</a>
+
 
       <div class="form">
-        <p class="kicker">Área de clientes</p>
+
         <h1 id="entrar">Entre no Estúdio Criativo.</h1>
-        <p class="lead">Referências, direção criativa e o andamento do seu projeto, num só lugar.</p>
-        <form id="account-login"><div class="login-fields"><label>E-mail<input type="email" name="email" autocomplete="email" required placeholder="seu@email.com"></label><label>Código de acesso<input type="password" name="code" autocomplete="current-password" required placeholder="Código individual recebido"></label></div><button class="btn" type="submit">Entrar no Estúdio <span aria-hidden="true">→</span></button></form><div class="maint" role="status" aria-live="polite" hidden></div><p class="note">Use o e-mail e o código individual fornecidos por Matheus.</p>
+
+        <form id="account-login"><div class="login-fields"><label>E-mail<input type="email" name="email" autocomplete="email" required placeholder="seu@email.com"></label><label><span class="sr-only">Código de acesso</span><input type="password" name="code" autocomplete="current-password" required placeholder="Código de acesso"></label></div><button class="btn" type="submit">Entrar no Estúdio <span aria-hidden="true">→</span></button></form><div class="maint" role="status" aria-live="polite" hidden></div>
         <p class="help">Ainda não é cliente? <a href="https://wa.me/5515991878897?text=Oi%20Matheus!%20Quero%20saber%20mais%20sobre%20o%20Est%C3%BAdio%20Criativo." target="_blank" rel="noreferrer">Fale comigo no WhatsApp</a></p>
       </div>
 
