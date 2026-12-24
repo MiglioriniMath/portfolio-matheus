@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { onRequest } from '../functions/api/radar/[[path]].js';
+const sqlite=new DatabaseSync(':memory:');
+sqlite.exec('CREATE TABLE studio_accounts(id TEXT PRIMARY KEY,name TEXT,brand TEXT,active INTEGER); CREATE TABLE studio_sessions(token_hash TEXT,account_id TEXT,expires INTEGER);');
+const db={prepare(sql){let vals=[];return {bind(...v){vals=v;return this},run(){return sqlite.prepare(sql).run(...vals)},first(){return sqlite.prepare(sql).get(...vals)||null},all(){return {results:sqlite.prepare(sql).all(...vals)}}}},batch(stmts){return stmts.map(s=>s.run())}};
+const env={STUDIO_DB:db,STUDIO_ADMIN_KEY:'a'.repeat(40)};
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async url=>{assert.equal(new URL(url).hostname,'www.googleapis.com');return Response.json({lighthouseResult:{finalDisplayedUrl:'https://site.com/',categories:{performance:{score:.65},seo:{score:.83},accessibility:{score:.91}},audits:{}}})};
+async function post(path,payload,cookie=''){return onRequest({request:new Request('https://test.local/api/radar/'+path,{method:'POST',headers:{Origin:'https://test.local','Content-Type':'application/json',...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(payload)}),env})}
+let r=await post('create',{name:'Ana',brand:'Marca A',email:'ana@example.com',website:'https://site.com',consent:true});assert.equal(r.status,201);let data=await r.json();assert.match(data.token,/^[a-f0-9]{64}$/);assert.equal(data.result.analysis.scores.seo,83);const token=data.token;
+r=await post('read',{token});assert.equal(r.status,200);assert.equal((await r.json()).result.brand,'Marca A');
+r=await post('read',{token:'0'.repeat(64)});assert.equal(r.status,404);
+r=await post('create',{name:'Bia',brand:'Marca B',email:'bia@example.com',website:'http://127.0.0.1',consent:true});assert.equal(r.status,400);
+r=await post('create',{name:'Bia',brand:'Marca B',email:'bia@example.com',instagram:'@b',consent:true});assert.equal(r.status,201);data=await r.json();assert.equal(data.result.analysis.status,'no_site');assert.notEqual(data.token,token);
+r=await onRequest({request:new Request('https://test.local/api/radar/leads'),env});assert.equal(r.status,401);
+r=await onRequest({request:new Request('https://test.local/api/radar/leads',{headers:{Authorization:'Bearer '+env.STUDIO_ADMIN_KEY}}),env});assert.equal(r.status,200);assert.equal((await r.json()).leads.length,2);
+const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('b'.repeat(64)))),x=>x.toString(16).padStart(2,'0')).join('');sqlite.prepare('INSERT INTO studio_accounts VALUES(?,?,?,?)').run('one','Cliente','Marca Cliente',1);sqlite.prepare('INSERT INTO studio_sessions VALUES(?,?,?)').run(hex,'one',Date.now()+1000000);const cookie='__Host-studio_session='+'b'.repeat(64);
+r=await post('create',{name:'Cliente',brand:'Marca Cliente',email:'cliente@example.com',instagram:'@cliente',consent:true},cookie);assert.equal(r.status,201);
+r=await post('read',{useAccount:true},cookie);assert.equal(r.status,200);assert.equal((await r.json()).result.brand,'Marca Cliente');
+r=await post('read',{useAccount:true});assert.equal(r.status,404);
+r=await post('refresh',{token});assert.equal(r.status,429);
+r=await onRequest({request:new Request('https://test.local/api/radar/read',{method:'POST',headers:{Origin:'https://evil.example','Content-Type':'application/json'},body:JSON.stringify({token})}),env});assert.equal(r.status,403);
+globalThis.fetch=async()=>{throw Error('quota')};r=await post('create',{name:'D',brand:'Indisponível',email:'d@example.com',website:'https://site.com',consent:true});assert.equal(r.status,201);assert.equal((await r.json()).result.analysis.status,'unavailable');globalThis.fetch=originalFetch;
+console.log('Radar: criação, isolamento, autorização, erros e análise técnica verificados.');
