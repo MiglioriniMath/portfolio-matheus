@@ -4,10 +4,6 @@
     "/*"
   ],
   "exclude": [
-    "/assets/portfolio/*",
-    "/assets/projetos/*",
-    "/assets/fontes/*",
-    "/styles/*",
-    "/scripts/*"
+    "/assets/portfolio/*"
   ]
 }

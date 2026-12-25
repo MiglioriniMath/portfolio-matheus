@@ -93,3 +93,6 @@ html .topbar-v3 .tb-mark { background: var(--id-blue); }
   .showreel::before { width: 140px; height: 140px; right: -30px; top: -40px; }
   .studio-cover { max-height: 440px; }
 }
+
+/* A faixa vermelha não cobre mais a linha de cima */
+.portfolio-intro h1 .id-mark { background: linear-gradient(#f2545e, #f2545e) 0 68% / 100% 78% no-repeat; }

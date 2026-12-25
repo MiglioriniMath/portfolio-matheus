@@ -3,6 +3,8 @@ import { access } from './acesso.js';
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
   let path = url.pathname;
+  // Barra codificada só aparece em tentativa de driblar o porteiro.
+  if (/%2f|%5c|%25/i.test(path)) return new Response('Endereço inválido', { status: 400 });
   try { path = decodeURIComponent(path); } catch { return new Response('Endereço inválido', { status: 400 }); }
   path = path.toLowerCase().replace(/\/{2,}/g, '/');
   const pagina = path.startsWith('/clientes/biblioteca');
