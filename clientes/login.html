@@ -90,6 +90,11 @@
       .panel { gap: 24px; }
       .brand { display: none; }
     }
+    .login-fields { gap: 16px; } .login-fields label { font-size: 14.5px; } .login-fields input, .login-fields select { min-height: 50px; font-size: 16px; font-weight: 400; border-color: rgba(22, 25, 28, .2); }
+    .login-fields .consent { font-size: 14px; } .login-fields .consent input { width: 22px; height: 22px; min-height: 0; flex: none; margin: 0; }
+    .senha { position: relative; display: block; } .senha input { padding-right: 92px; } .senha button { position: absolute; right: 5px; top: 3px; height: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: #fff; color: #1f5af5; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .help { font-size: 15px; } .back { font-size: 14.5px; padding: 10px 0; } .btn { font-size: 16px; } .help p { margin: 0 0 8px; }
+    @media (max-width: 760px) { .cover { aspect-ratio: auto; height: 190px; } .cover img { object-position: 50% 68%; } .cover figcaption { top: 14px; font-size: 40px; } .panel { justify-content: flex-start; padding-top: 28px; } .form { margin: 0 auto; } }
     @media (prefers-reduced-motion: reduce) { .cover figcaption { animation: none; opacity: 1; transform: none; } }
   </style>
 </head>
@@ -107,12 +112,12 @@
 
         <h1 id="entrar">Entre no Estúdio Criativo.</h1>
 
-        <form id="account-login"><div class="login-fields"><label>E-mail<input type="email" name="email" autocomplete="email" required placeholder="seu@email.com"></label><label><span class="sr-only">Senha ou código de acesso</span><input type="password" name="code" autocomplete="current-password" required placeholder="Senha ou código de acesso"></label></div><button class="btn" type="submit">Entrar no Estúdio <span aria-hidden="true">→</span></button></form><div class="maint" role="status" aria-live="polite" hidden></div>
-        <p class="help">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+        <form id="account-login"><div class="login-fields"><label>E-mail<input type="email" name="email" autocomplete="email" required placeholder="seu@email.com"></label><label>Senha ou código de acesso<input type="password" name="code" autocomplete="current-password" required></label></div><button class="btn" type="submit">Entrar no Estúdio <span aria-hidden="true">→</span></button></form><div class="maint" role="status" aria-live="polite" hidden></div>
+        <p class="help"><a href="https://wa.me/5515991878897?text=Oi%20Matheus!%20Esqueci%20minha%20senha%20do%20Est%C3%BAdio%20Criativo.%20Meu%20e-mail%20de%20cadastro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Esqueci minha senha</a><br><br>Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
       </div>
 
       <a class="back" href="../index.html">← Voltar ao site</a>
     </section>
   </main>
-  <script src="../scripts/studio-login.js" defer></script></body>
+  <script src="../scripts/studio-senha.js" defer></script><script src="../scripts/studio-login.js" defer></script></body>
 </html>

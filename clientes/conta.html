@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Estúdio Criativo — área privada para clientes acompanharem biblioteca de referências e direção criativa." />
+  <title>Sua conta | Estúdio Criativo</title>
+  <meta name="theme-color" content="#f8f8f5" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../style-v12-5.css" />
+  <link rel="stylesheet" href="../styles/site-shell-v1.css" />
+  <link rel="stylesheet" href="../styles/estudio-historias-v1.css" />
+  <link rel="stylesheet" href="../styles/estudio-historias-pages-v1.css" />
+  <link rel="stylesheet" href="../styles/estudio-historias-overrides-v2.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" />
+  <link rel="stylesheet" href="../styles/identidade-2026.css" />
+<link rel="stylesheet" href="../styles/studio-account.css" />  <link rel="stylesheet" href="../styles/estudio-uso.css" />
+</head>
+<body class="client-area-page" data-studio-page="conta">
+  <a class="skip-link" href="#studio-main">Pular para o conteúdo</a>
+
+  <aside class="studio-sidebar" aria-label="Navegação do Estúdio Criativo">
+    <a class="studio-brand" href="index.html" aria-label="Início do Estúdio Criativo">
+      <span>ML</span>
+      <strong>Estúdio Criativo</strong>
+    </a>
+
+    <nav class="studio-nav" aria-label="Seções">
+      <a href="index.html" data-aba="inicio">Início</a>
+      <a href="biblioteca-de-referencias.html" data-aba="biblioteca">Biblioteca de referências</a>
+      <a href="biblioteca-de-referencias.html?salvos=1" data-aba="salvos">Salvos</a>
+      <span aria-disabled="true">Radar de marca</span>
+      <span aria-disabled="true">Revista semanal</span>
+      <i aria-hidden="true"></i>
+      <a href="login.html" data-aba="conta" aria-current="page">Entrar na conta</a>
+      <a href="../index.html">Voltar ao site</a>
+    </nav>
+  </aside>
+  <nav class="studio-tabs" aria-label="Seções"><a href="index.html" data-aba="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg><span>Início</span></a><a href="biblioteca-de-referencias.html" data-aba="biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="6" height="7" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg><span>Biblioteca</span></a><a href="biblioteca-de-referencias.html?salvos=1" data-aba="salvos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16L12 15.8 6.5 20z"/></svg><span>Salvos</span></a><a href="login.html" data-aba="conta" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.500 1.500 7.500 5.500"/></svg><span>Entrar</span></a></nav>
+
+  <main id="studio-main" class="studio-main">
+<header class="account-head"><p class="studio-kicker">Estúdio Criativo</p><h1>Sua conta.</h1><p>A sua área define as referências que aparecem primeiro para você.</p></header>
+<div id="conta" class="conta" hidden>
+<form id="form-perfil" class="account-panel"><h2>Seus dados</h2>
+<label>Nome<input name="name" autocomplete="name" required maxlength="120"></label>
+<label>Empresa ou marca<input name="brand" autocomplete="organization" maxlength="120"></label>
+<label>WhatsApp com DDD<input name="whatsapp" type="tel" autocomplete="tel" required maxlength="30"></label>
+<label>Sua área<select name="interest" required><option value="carros">Loja de carros</option><option value="investimentos">Investimentos</option><option value="imoveis">Imóveis</option><option value="tecnologia">Tecnologia e estilo de vida</option><option value="storytelling">Criação de conteúdo</option><option value="outro">Outra</option></select></label>
+<label>E-mail de acesso<input name="email" type="email" readonly></label>
+<button class="studio-button primary" type="submit">Salvar dados</button><p class="aviso" role="status"></p></form>
+<form id="form-senha" class="account-panel"><h2>Trocar a senha</h2>
+<input type="email" name="username" autocomplete="username" hidden>
+<label>Senha ou código atual<input name="current" type="password" autocomplete="current-password" required maxlength="100"></label>
+<label>Nova senha, com 8 caracteres ou mais<input name="next" type="password" autocomplete="new-password" required minlength="8" maxlength="100"></label>
+<button class="studio-button primary" type="submit">Trocar a senha</button><p class="aviso" role="status"></p></form>
+</div>
+<div class="conta-fim"><button type="button" class="studio-button" id="sair">Sair da conta</button><a href="https://wa.me/5515991878897?text=Oi%20Matheus!%20Preciso%20de%20ajuda%20com%20a%20minha%20conta%20do%20Est%C3%BAdio%20Criativo." target="_blank" rel="noopener noreferrer">Mudar o e-mail ou excluir a conta</a></div>
+    <footer class="studio-footer">
+      <span>© <span data-studio-year>2026</span> Matheus Migliorini</span>
+      <a href="../index.html">Voltar ao site público</a>
+    </footer>
+  </main>
+
+  <script src="../scripts/studio-account.js" defer></script><script src="../scripts/studio-senha.js" defer></script><script src="../scripts/studio-conta.js" defer></script>
+</body>
+</html>

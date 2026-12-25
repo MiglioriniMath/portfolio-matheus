@@ -91,6 +91,11 @@
       .panel { gap: 24px; }
       .brand { display: none; }
     }
+    .login-fields { gap: 16px; } .login-fields label { font-size: 14.5px; } .login-fields input, .login-fields select { min-height: 50px; font-size: 16px; font-weight: 400; border-color: rgba(22, 25, 28, .2); }
+    .login-fields .consent { font-size: 14px; } .login-fields .consent input { width: 22px; height: 22px; min-height: 0; flex: none; margin: 0; }
+    .senha { position: relative; display: block; } .senha input { padding-right: 92px; } .senha button { position: absolute; right: 5px; top: 3px; height: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: #fff; color: #1f5af5; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .help { font-size: 15px; } .back { font-size: 14.5px; padding: 10px 0; } .btn { font-size: 16px; } .help p { margin: 0 0 8px; }
+    @media (max-width: 760px) { .cover { aspect-ratio: auto; height: 190px; } .cover img { object-position: 50% 68%; } .cover figcaption { top: 14px; font-size: 40px; } .panel { justify-content: flex-start; padding-top: 28px; } .form { margin: 0 auto; } }
     @media (prefers-reduced-motion: reduce) { .cover figcaption { animation: none; opacity: 1; transform: none; } }
   </style>
 </head>
@@ -107,12 +112,12 @@
       <div class="form">
         <h1 id="entrar">Crie sua conta.</h1>
         <form id="account-signup"><div class="login-fields">
-          <label><span class="sr-only">Nome</span><input name="name" autocomplete="name" required maxlength="120" placeholder="Seu nome"></label>
-          <label><span class="sr-only">Empresa ou marca</span><input name="brand" autocomplete="organization" maxlength="120" placeholder="Empresa ou marca (opcional)"></label>
-          <label><span class="sr-only">WhatsApp</span><input name="whatsapp" type="tel" autocomplete="tel" required maxlength="30" placeholder="WhatsApp com DDD"></label>
-          <label><span class="sr-only">E-mail</span><input type="email" name="email" autocomplete="email" required placeholder="seu@email.com"></label>
-          <label><span class="sr-only">Sua área</span><select name="interest" required><option value="">Qual é a sua área?</option><option value="carros">Loja de carros</option><option value="investimentos">Investimentos</option><option value="imoveis">Imóveis</option><option value="tecnologia">Tecnologia e estilo de vida</option><option value="storytelling">Criação de conteúdo</option><option value="outro">Outra</option></select></label>
-          <label><span class="sr-only">Senha</span><input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="100" placeholder="Crie uma senha (8 caracteres ou mais)"></label>
+          <label>Nome<input name="name" autocomplete="name" required maxlength="120"></label>
+          <label>Empresa ou marca (opcional)<input name="brand" autocomplete="organization" maxlength="120"></label>
+          <label>WhatsApp com DDD<input name="whatsapp" type="tel" autocomplete="tel" required maxlength="30" placeholder="(15) 99999-9999"></label>
+          <label>E-mail<input type="email" name="email" autocomplete="email" required placeholder="seu@email.com"></label>
+          <label>Sua área<select name="interest" required><option value="">Escolha uma opção</option><option value="carros">Loja de carros</option><option value="investimentos">Investimentos</option><option value="imoveis">Imóveis</option><option value="tecnologia">Tecnologia e estilo de vida</option><option value="storytelling">Criação de conteúdo</option><option value="outro">Outra</option></select></label>
+          <label>Crie uma senha, com 8 caracteres ou mais<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="100"></label>
           <label class="consent"><input type="checkbox" name="consent" required> <span>Autorizo o Estúdio a usar estes dados para personalizar meu conteúdo e falar comigo. Posso pedir a exclusão pelo WhatsApp.</span></label>
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
         </div><button class="btn" type="submit">Criar minha conta <span aria-hidden="true">→</span></button></form>
@@ -123,5 +128,5 @@
       <a class="back" href="../index.html">← Voltar ao site</a>
     </section>
   </main>
-  <script src="../scripts/studio-signup.js" defer></script></body>
+  <script src="../scripts/studio-senha.js" defer></script><script src="../scripts/studio-signup.js" defer></script></body>
 </html>

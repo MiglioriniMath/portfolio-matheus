@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="../styles/estudio-historias-pages-v1.css" />
   <link rel="stylesheet" href="../styles/estudio-historias-overrides-v2.css" />
   <link rel="stylesheet" href="../styles/biblioteca-v3.css" />
+  <link rel="stylesheet" href="../styles/studio-account.css" />
+  <link rel="stylesheet" href="../styles/estudio-uso.css" />
 </head>
 <body class="client-area-page" data-studio-page="biblioteca">
   <a class="skip-link" href="#studio-main">Pular para o conteúdo</a>
@@ -26,24 +28,29 @@
       <strong>Estúdio Criativo</strong>
     </a>
 
-    <nav class="studio-nav">
-      <a href="index.html">Início</a>
+    <nav class="studio-nav" aria-label="Seções">
+      <a href="index.html" data-aba="inicio">Início</a>
+      <a href="biblioteca-de-referencias.html" data-aba="biblioteca" aria-current="page">Biblioteca de referências</a>
+      <a href="biblioteca-de-referencias.html?salvos=1" data-aba="salvos">Salvos</a>
       <span aria-disabled="true">Radar de marca</span>
-      <a href="biblioteca-de-referencias.html" aria-current="page">Biblioteca de referências</a>
       <span aria-disabled="true">Revista semanal</span>
       <i aria-hidden="true"></i>
-      <a href="login.html">Entrada do cliente</a>
+      <a href="login.html" data-aba="conta">Entrar na conta</a>
       <a href="../index.html">Voltar ao site</a>
     </nav>
   </aside>
+  <nav class="studio-tabs" aria-label="Seções"><a href="index.html" data-aba="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg><span>Início</span></a><a href="biblioteca-de-referencias.html" data-aba="biblioteca" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="6" height="7" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg><span>Biblioteca</span></a><a href="biblioteca-de-referencias.html?salvos=1" data-aba="salvos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16L12 15.8 6.5 20z"/></svg><span>Salvos</span></a><a href="login.html" data-aba="conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.500 1.500 7.500 5.500"/></svg><span>Entrar</span></a></nav>
 
 <main id="studio-main" class="studio-main library-main">
 <header class="lib-heading"><div><p class="studio-kicker">Estúdio Criativo</p><h1>Biblioteca de referências<span>.</span></h1><p>Ideias para criar melhor. Estude o que funciona e adapte à sua própria marca.</p></div><a class="lib-back" href="index.html">← Voltar ao estúdio</a></header>
-<section id="lib-suggest" class="lib-suggest" aria-labelledby="lib-suggest-title" hidden><div class="lib-suggest-head"><div><p class="studio-kicker">Para você</p><h2 id="lib-suggest-title">O que sugerimos a você.</h2><p>Referências que podem inspirar seus próximos conteúdos.</p></div></div><div id="lib-suggest-grid" class="lib-suggest-grid"></div></section><h2 class="lib-all-title">Explore a biblioteca</h2><section class="lib-controls" aria-label="Filtros da biblioteca"><label class="lib-search"><span aria-hidden="true">⌕</span><input id="lib-search" type="search" placeholder="Buscar referências..." aria-label="Buscar referências"></label><div class="lib-filters" id="lib-filters" aria-label="Formato"></div><label class="lib-goal">Objetivo <select id="lib-goal"><option value="">Todos</option></select></label></section>
-<div class="lib-count" id="lib-count" role="status">Carregando acervo…</div>
+<section id="lib-suggest" class="lib-suggest" aria-labelledby="lib-suggest-title" hidden><div class="lib-suggest-head"><div><p class="studio-kicker">Para você</p><h2 id="lib-suggest-title">O que sugerimos a você.</h2><p>Referências que podem inspirar seus próximos conteúdos.</p></div></div><div id="lib-suggest-grid" class="lib-suggest-grid"></div></section><h2 class="lib-all-title">Explore a biblioteca</h2><section aria-label="Filtros da biblioteca"><div class="lib-themes" id="lib-themes" role="group" aria-label="Tema"></div>
+<div class="lib-controls"><label class="lib-search"><span aria-hidden="true">⌕</span><input id="lib-search" type="search" placeholder="Buscar referências" aria-label="Buscar referências"></label><select id="lib-type" aria-label="Formato"><option value="">Formato</option></select><select id="lib-goal" aria-label="Objetivo"><option value="">Objetivo</option></select><button type="button" class="lib-toggle" id="lib-saved" aria-pressed="false">Salvos</button></div></section>
+<div class="lib-status"><div class="lib-count" id="lib-count" role="status">Carregando acervo…</div><button type="button" class="lib-clear" id="lib-clear" hidden>Limpar filtros</button></div>
 <section id="lib-grid" class="lib-grid" aria-label="Referências"></section>
+<button type="button" class="lib-more" id="lib-more" hidden>Mostrar mais</button>
 <footer class="studio-footer"><span>© Matheus Migliorini</span><a href="../index.html">Voltar ao site público</a></footer>
 </main>
-<dialog id="lib-dialog" class="lib-dialog" aria-labelledby="lib-title"><div class="lib-detail"><button id="lib-close" class="lib-close" aria-label="Fechar">×</button><div id="lib-visual" class="lib-visual"></div><div class="lib-detail-copy"><p id="lib-meta" class="studio-kicker"></p><h2 id="lib-title"></h2><p id="lib-source"></p><p id="lib-analysis-note" class="lib-analysis-note" hidden></p><dl><div><dt>Por que funciona</dt><dd id="lib-analysis"></dd></div><div><dt>Como adaptar à sua marca</dt><dd id="lib-use"></dd></div><div><dt>Técnicas e dicas de produção</dt><dd id="lib-techniques"></dd></div></dl><a id="lib-link" class="lib-original" target="_blank" rel="noopener noreferrer" hidden>Ver publicação original ↗</a></div></div></dialog>
-<script src="../scripts/studio-account.js" defer></script><script src="../scripts/biblioteca-v3.js" defer></script>
+<dialog id="lib-dialog" class="lib-dialog" aria-labelledby="lib-title"><div class="lib-detail"><button id="lib-close" class="lib-close" aria-label="Fechar">×</button><div id="lib-visual" class="lib-visual"></div><div class="lib-detail-copy"><p id="lib-meta" class="studio-kicker"></p><h2 id="lib-title"></h2><p id="lib-source"></p><div class="lib-actions"><a id="lib-want" class="lib-want" target="_blank" rel="noopener noreferrer">Quero gravar assim</a><button type="button" id="lib-save" data-salvar="" aria-pressed="false">Salvar</button><button type="button" id="lib-copy">Copiar link</button></div><p id="lib-analysis-note" class="lib-analysis-note" hidden></p><dl><div><dt>Por que funciona</dt><dd id="lib-analysis"></dd></div><div><dt>Como adaptar à sua marca</dt><dd id="lib-use"></dd></div><div><dt>Técnicas e dicas de produção</dt><dd id="lib-techniques"></dd></div></dl><a id="lib-link" class="lib-original" target="_blank" rel="noopener noreferrer" hidden>Ver publicação original ↗</a><div class="lib-steps"><button type="button" id="lib-prev">← Anterior</button><button type="button" id="lib-next">Próxima →</button></div></div></div></dialog>
+<div id="lib-toast" class="lib-toast" role="status" hidden></div>
+<script src="../scripts/studio-account.js" defer></script><script src="../scripts/biblioteca-v4.js" defer></script>
 </body></html>
