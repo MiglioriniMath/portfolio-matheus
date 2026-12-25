@@ -4,8 +4,18 @@
   const reel = document.querySelector(".showreel");
   if (!reel) return;
   const viewport = reel.querySelector(".reel-viewport");
-  const tiles = [...reel.querySelectorAll(".reel-tile")];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // A segunda metade da faixa é uma cópia, só para o movimento contínuo não ter emenda.
+  const track = reel.querySelector(".reel-track");
+  if (!reduced) {
+    for (const t of [...track.children]) {
+      const copy = t.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.tabIndex = -1;
+      track.append(copy);
+    }
+  }
+  const tiles = [...reel.querySelectorAll(".reel-tile")];
   let live = null;
   let timer = 0;
   let visible = false;
