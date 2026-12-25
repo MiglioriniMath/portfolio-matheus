@@ -1,7 +1,13 @@
 {
   "version": 1,
   "include": [
-    "/api/studio/*"
+    "/*"
   ],
-  "exclude": []
+  "exclude": [
+    "/assets/portfolio/*",
+    "/assets/projetos/*",
+    "/assets/fontes/*",
+    "/styles/*",
+    "/scripts/*"
+  ]
 }

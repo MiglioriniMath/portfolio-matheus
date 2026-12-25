@@ -6484,3 +6484,9 @@ body:not(.mac-home) {
     font-size: 6.75px !important;
   }
 }
+
+/* Celular: a regra antiga zerava a margem e encostava a página na esquerda */
+@media (max-width: 900px) {
+  .shell, .internal-shell { margin-left: auto; margin-right: auto; }
+  .portfolio-intro h1 { line-height: 1.17 !important; }
+}
