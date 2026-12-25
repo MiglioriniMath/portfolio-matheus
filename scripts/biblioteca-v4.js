@@ -143,8 +143,8 @@
     $('#lib-title').textContent = ref.title;
     $('#lib-source').textContent = ref.source || '';
     const nota = $('#lib-analysis-note');
-    nota.hidden = !['template', 'metadata', 'ai-metadata'].includes(ref.analysisMode);
-    nota.textContent = ref.analysisMode === 'ai-metadata' ? 'Análise automática baseada nos metadados públicos.' : ref.analysisMode === 'metadata' ? 'Dicas de formato com os metadados disponíveis.' : 'Sugestões de formato; a publicação ainda não foi analisada.';
+    nota.hidden = !['template', 'ai-metadata'].includes(ref.analysisMode);
+    nota.textContent = ref.analysisMode === 'ai-metadata' ? 'Análise automática baseada nos metadados públicos.' : 'Sugestões de formato; a publicação ainda não foi analisada.';
     for (const k of ['analysis', 'use', 'techniques']) $('#lib-' + k).textContent = ref[k] || 'Ainda não preenchido.';
     const link = $('#lib-link');
     link.hidden = !url(ref.link);
